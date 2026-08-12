@@ -1,2 +1,0 @@
-"""simulation-service app package."""
-

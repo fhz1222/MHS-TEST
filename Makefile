@@ -1,4 +1,18 @@
-.PHONY: up down logs ps postgres-up postgres-down postgres-logs postgres-ps postgres-migrate postgres-smoke map-validate map-compile map-cli-smoke map-postgres-smoke map-authoring-postgres-smoke map-activation-postgres-smoke kernel-service-smoke kernel-service-postgres-smoke transactional-outbox-smoke emqx-up emqx-down emqx-logs emqx-ps mqtt-real-smoke rmf-real-smoke sim-image-build sim-up sim-down sim-logs sim-ps sim-shell sim-install-rosdeps sim-build sim-run-mock-vehicle sim-run-gazebo-world sim-run-gazebo-pose-bridge sim-run-mock-vehicle-gazebo sim-run-vda-mqtt-bridge sim-run-mock-vehicle-mqtt-gazebo sim-run-mock-fleet-mqtt-gazebo sim-run-rmf-schedule sim-run-rmf-dispatcher sim-run-rmf-mock-bidder sim-run-rmf-easy-adapter sim-run-rmf-task-api-client sim-docker-smoke sim-docker-smoke-keep validate-openapi check test cpp-build cpp-test cpp-demo cpp-demo-publish cpp-demo-mqtt-cli cpp-demo-paho-mqtt cpp-demo-vda-mqtt cpp-demo-rmf-bridge cpp-demo-kernel cpp-demo-kernel-http cpp-run-kernel-service cpp-run-map-service cpp-run-map-authoring-service cpp-run-map-activation-service cpp-demo-kernel-rmf cpp-demo-kernel-gateway cpp-demo-mock-vehicle cpp-demo-ros2-gazebo-mock cpp-demo-sim-mqtt-loop cpp-demo-sim-mqtt-reassign-loop cpp-demo-recovery cpp-demo-postgres frontend-check frontend-test frontend-build operations-ui-smoke demo-vda-order demo-dispatch demo-mock-state demo-closed-loop run-kernel run-gateway
+.PHONY: up down logs ps postgres-up postgres-down postgres-logs postgres-ps \
+	postgres-migrate postgres-smoke map-validate map-compile map-cli-smoke \
+	map-postgres-smoke map-authoring-postgres-smoke map-activation-postgres-smoke \
+	kernel-service-smoke kernel-service-postgres-smoke transactional-outbox-smoke \
+	emqx-up emqx-down emqx-logs emqx-ps mqtt-real-smoke rmf-real-smoke \
+	sim-image-build sim-up sim-down sim-logs sim-ps sim-shell sim-install-rosdeps \
+	sim-build sim-run-mock-vehicle sim-run-gazebo-world sim-run-gazebo-pose-bridge \
+	sim-run-mock-vehicle-gazebo sim-run-vda-mqtt-bridge \
+	sim-run-mock-vehicle-mqtt-gazebo sim-run-mock-fleet-mqtt-gazebo \
+	sim-run-rmf-schedule sim-run-rmf-dispatcher sim-run-rmf-mock-bidder \
+	sim-run-rmf-easy-adapter sim-run-rmf-task-api-client sim-docker-smoke \
+	sim-docker-smoke-keep validate-openapi check code-budget test cpp-build cpp-test \
+	scenario-test cpp-run-kernel-service cpp-run-map-service \
+	cpp-run-map-authoring-service cpp-run-map-activation-service \
+	frontend-check frontend-test frontend-build operations-ui-smoke
 
 up:
 	docker compose up -d
@@ -157,9 +171,12 @@ validate-openapi:
 check:
 	python3 scripts/check_workspace.py
 	$(MAKE) validate-openapi
+	$(MAKE) code-budget
 
-test:
-	python3 scripts/run_unit_tests.py
+code-budget:
+	python3 scripts/check_code_budget.py
+
+test: check cpp-test frontend-check
 
 cpp-build:
 	cmake -S cpp -B build/cpp
@@ -168,29 +185,9 @@ cpp-build:
 cpp-test: cpp-build
 	cd build/cpp && ctest --output-on-failure
 
-cpp-demo: cpp-build
-	./build/cpp/amr_demo_closed_loop
-
-cpp-demo-publish: cpp-build
-	./build/cpp/amr_demo_publish
-
-cpp-demo-mqtt-cli: cpp-build
-	./build/cpp/amr_demo_mqtt_cli
-
-cpp-demo-paho-mqtt: cpp-build
-	./build/cpp/amr_demo_paho_mqtt_session
-
-cpp-demo-vda-mqtt: cpp-build
-	./build/cpp/amr_demo_vda5050_mqtt_gateway
-
-cpp-demo-rmf-bridge: cpp-build
-	./build/cpp/amr_demo_rmf_bridge
-
-cpp-demo-kernel: cpp-build
-	./build/cpp/amr_demo_kernel
-
-cpp-demo-kernel-http: cpp-build
-	./build/cpp/amr_demo_kernel_http_service
+scenario-test: cpp-build
+	./build/cpp/amr_scenario_tests closed-loop
+	./build/cpp/amr_scenario_tests reassign
 
 cpp-run-kernel-service: cpp-build
 	./build/cpp/amr_kernel_service
@@ -204,35 +201,6 @@ cpp-run-map-authoring-service: cpp-build
 cpp-run-map-activation-service: cpp-build
 	./build/cpp/amr_map_activation_service
 
-cpp-demo-kernel-rmf: cpp-build
-	./build/cpp/amr_demo_kernel_rmf
-
-cpp-demo-kernel-gateway: cpp-build
-	./build/cpp/amr_demo_kernel_gateway_bridge
-
-cpp-demo-mock-vehicle: cpp-build
-	./build/cpp/amr_demo_mock_vehicle_runtime
-
-cpp-demo-ros2-gazebo-mock: cpp-build
-	./build/cpp/amr_demo_ros2_gazebo_mock_adapter
-
-cpp-demo-sim-mqtt-loop: cpp-build
-	./build/cpp/amr_demo_sim_mqtt_closed_loop
-
-cpp-demo-sim-mqtt-reassign-loop: cpp-build
-	./build/cpp/amr_demo_sim_mqtt_reassign_loop
-
-cpp-demo-recovery: cpp-build
-	./build/cpp/amr_demo_recovery_monitor
-
-cpp-demo-postgres: cpp-build
-	@if [ -x ./build/cpp/amr_demo_postgres ]; then \
-		./build/cpp/amr_demo_postgres; \
-	else \
-		echo "amr_demo_postgres was not built; install PostgreSQL/libpq development files"; \
-		exit 1; \
-	fi
-
 frontend-check:
 	python3 scripts/check_frontend.py
 
@@ -244,21 +212,3 @@ frontend-build:
 
 operations-ui-smoke: cpp-build
 	python3 scripts/run_operations_ui_smoke.py
-
-demo-vda-order:
-	python3 scripts/build_demo_vda_order.py
-
-demo-dispatch:
-	python3 scripts/run_dry_run_dispatch.py
-
-demo-mock-state:
-	python3 scripts/run_mock_vehicle_from_outbox.py
-
-demo-closed-loop:
-	python3 scripts/run_dry_run_closed_loop.py
-
-run-kernel:
-	cd services/kernel-service && PYTHONPATH=../../packages/shared SERVICE_PORT=8080 python3 -m app.main
-
-run-gateway:
-	cd services/vda5050-gateway && PYTHONPATH=../../packages/shared SERVICE_PORT=8082 python3 -m app.main

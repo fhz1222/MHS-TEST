@@ -278,7 +278,7 @@ void test_transition_failure_leaves_replayable_artifacts() {
 
 }  // namespace
 
-int main() {
+int run_map_authoring_compile_workflow_tests() {
   const std::vector<std::pair<std::string, std::function<void()>>> tests{
       {"compile and exact replay",
        test_compiles_persisted_source_and_replays_exact_artifacts},

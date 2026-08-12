@@ -45,10 +45,10 @@ def wait_for_tcp(host: str, port: int, timeout_seconds: int) -> bool:
 
 
 def main() -> int:
-    demo = ROOT / "build/cpp/amr_demo_postgres"
-    if not demo.exists():
+    test_binary = ROOT / "build/cpp/amr_postgres_repository_test"
+    if not test_binary.exists():
         print(
-            "missing build/cpp/amr_demo_postgres; run `make cpp-build` "
+            "missing build/cpp/amr_postgres_repository_test; run `make cpp-build` "
             "with PostgreSQL/libpq development files installed",
             file=sys.stderr,
         )
@@ -67,8 +67,8 @@ def main() -> int:
         )
         return 2
 
-    print("running C++ PostgreSQL repository demo", flush=True)
-    completed = subprocess.run([str(demo)], cwd=ROOT, check=False)
+    print("running C++ PostgreSQL repository integration test", flush=True)
+    completed = subprocess.run([str(test_binary)], cwd=ROOT, check=False)
     return completed.returncode
 
 

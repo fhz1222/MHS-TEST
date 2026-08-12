@@ -1,2 +1,0 @@
-"""map-service app package."""
-

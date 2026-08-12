@@ -46,7 +46,7 @@ bool publish_one_tick(amr::InMemoryMqttSession& session,
 
 }  // namespace
 
-int main() {
+int run_reassign_scenario() {
   amr::KernelEngine kernel(
       amr::FileVdaOrderPublisher("sim-mqtt-reassign-loop-outbox"));
   auto spare_vehicle = amr::make_demo_vehicle();

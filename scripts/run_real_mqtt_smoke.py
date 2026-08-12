@@ -56,7 +56,7 @@ def main() -> int:
                 "cmake -S /workspace/cpp -B /tmp/amr-cpp-paho-smoke "
                 "-DCMAKE_BUILD_TYPE=Release && "
                 "cmake --build /tmp/amr-cpp-paho-smoke "
-                "--target amr_demo_real_mqtt_closed_loop -j2"
+                "--target amr_mqtt_integration_test -j2"
             ),
             timeout=600,
         )
@@ -67,7 +67,7 @@ def main() -> int:
             ros2_exec(
                 "AMR_MQTT_HOST=127.0.0.1 "
                 "AMR_MQTT_PORT=${AMR_MQTT_PORT} "
-                "/tmp/amr-cpp-paho-smoke/amr_demo_real_mqtt_closed_loop"
+                "/tmp/amr-cpp-paho-smoke/amr_mqtt_integration_test"
             ),
             timeout=120,
         )

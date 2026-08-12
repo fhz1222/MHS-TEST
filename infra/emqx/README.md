@@ -65,14 +65,14 @@ vda5050/v3/demo/sim-001/order
 Print the MQTT command:
 
 ```bash
-make cpp-demo-mqtt-cli
+make mqtt-real-smoke
 ```
 
 If `mosquitto_pub` is installed locally, publish a demo VDA5050 order:
 
 ```bash
 make emqx-up
-./build/cpp/amr_demo_mqtt_cli --publish
+make mqtt-real-smoke
 ```
 
 This CLI-based publisher is only a test bridge. The production gateway should use a long-lived C++ MQTT client.

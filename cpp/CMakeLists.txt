@@ -165,10 +165,6 @@ else()
   message(STATUS "Paho MQTT C++ not found; PahoMqttSession uses unavailable stub")
 endif()
 
-add_executable(amr_demo_closed_loop
-  apps/demo_closed_loop.cpp
-)
-
 add_executable(amr_map_compiler
   apps/map_compiler_main.cpp
 )
@@ -205,65 +201,6 @@ target_link_libraries(amr_map_activation_service
     amr_map_core
 )
 
-target_link_libraries(amr_demo_closed_loop
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_publish
-  apps/demo_publish.cpp
-)
-
-target_link_libraries(amr_demo_publish
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_mqtt_cli
-  apps/demo_mqtt_cli.cpp
-)
-
-target_link_libraries(amr_demo_mqtt_cli
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_paho_mqtt_session
-  apps/demo_paho_mqtt_session.cpp
-)
-
-target_link_libraries(amr_demo_paho_mqtt_session
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_vda5050_mqtt_gateway
-  apps/demo_vda5050_mqtt_gateway.cpp
-)
-
-target_link_libraries(amr_demo_vda5050_mqtt_gateway
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_kernel
-  apps/demo_kernel.cpp
-)
-
-target_link_libraries(amr_demo_kernel
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_kernel_http_service
-  apps/demo_kernel_http_service.cpp
-)
-
-target_link_libraries(amr_demo_kernel_http_service
-  PRIVATE
-    amr_scheduler_core
-)
-
 add_executable(amr_kernel_service
   apps/kernel_service_main.cpp
 )
@@ -273,93 +210,32 @@ target_link_libraries(amr_kernel_service
     amr_scheduler_core
 )
 
-add_executable(amr_demo_kernel_rmf
-  apps/demo_kernel_rmf.cpp
+add_executable(amr_scenario_tests
+  tests/scenario_test_main.cpp
+  tests/scenario_closed_loop.cpp
+  tests/scenario_reassign.cpp
 )
 
-target_link_libraries(amr_demo_kernel_rmf
+target_link_libraries(amr_scenario_tests
   PRIVATE
     amr_scheduler_core
 )
 
-add_executable(amr_demo_kernel_gateway_bridge
-  apps/demo_kernel_gateway_bridge.cpp
+add_executable(amr_mqtt_integration_test
+  tests/mqtt_integration_test.cpp
 )
 
-target_link_libraries(amr_demo_kernel_gateway_bridge
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_mock_vehicle_runtime
-  apps/demo_mock_vehicle_runtime.cpp
-)
-
-target_link_libraries(amr_demo_mock_vehicle_runtime
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_ros2_gazebo_mock_adapter
-  apps/demo_ros2_gazebo_mock_adapter.cpp
-)
-
-target_link_libraries(amr_demo_ros2_gazebo_mock_adapter
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_sim_mqtt_closed_loop
-  apps/demo_sim_mqtt_closed_loop.cpp
-)
-
-target_link_libraries(amr_demo_sim_mqtt_closed_loop
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_real_mqtt_closed_loop
-  apps/demo_real_mqtt_closed_loop.cpp
-)
-
-target_link_libraries(amr_demo_real_mqtt_closed_loop
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_sim_mqtt_reassign_loop
-  apps/demo_sim_mqtt_reassign_loop.cpp
-)
-
-target_link_libraries(amr_demo_sim_mqtt_reassign_loop
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_recovery_monitor
-  apps/demo_recovery_monitor.cpp
-)
-
-target_link_libraries(amr_demo_recovery_monitor
-  PRIVATE
-    amr_scheduler_core
-)
-
-add_executable(amr_demo_rmf_bridge
-  apps/demo_rmf_bridge.cpp
-)
-
-target_link_libraries(amr_demo_rmf_bridge
+target_link_libraries(amr_mqtt_integration_test
   PRIVATE
     amr_scheduler_core
 )
 
 if(PostgreSQL_FOUND)
-  add_executable(amr_demo_postgres
-    apps/demo_postgres_repository.cpp
+  add_executable(amr_postgres_repository_test
+    tests/postgres_repository_integration_test.cpp
   )
 
-  target_link_libraries(amr_demo_postgres
+  target_link_libraries(amr_postgres_repository_test
     PRIVATE
       amr_scheduler_core
   )
@@ -414,15 +290,10 @@ add_executable(amr_map_maintenance_repository_tests
   tests/map_maintenance_repository_tests.cpp
 )
 
-add_executable(amr_map_authoring_compile_workflow_tests
+add_executable(amr_map_authoring_workflow_tests
+  tests/map_authoring_workflow_test_main.cpp
   tests/map_authoring_compile_workflow_tests.cpp
-)
-
-add_executable(amr_map_authoring_review_workflow_tests
   tests/map_authoring_review_workflow_tests.cpp
-)
-
-add_executable(amr_map_authoring_publish_workflow_tests
   tests/map_authoring_publish_workflow_tests.cpp
 )
 
@@ -440,12 +311,7 @@ target_compile_definitions(amr_map_authoring_http_service_tests
     AMR_SOURCE_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/.."
 )
 
-target_compile_definitions(amr_map_authoring_compile_workflow_tests
-  PRIVATE
-    AMR_SOURCE_ROOT="${CMAKE_SOURCE_DIR}/.."
-)
-
-target_compile_definitions(amr_map_authoring_review_workflow_tests
+target_compile_definitions(amr_map_authoring_workflow_tests
   PRIVATE
     AMR_SOURCE_ROOT="${CMAKE_SOURCE_DIR}/.."
 )
@@ -500,17 +366,7 @@ target_link_libraries(amr_map_maintenance_repository_tests
     amr_map_core
 )
 
-target_link_libraries(amr_map_authoring_compile_workflow_tests
-  PRIVATE
-    amr_map_core
-)
-
-target_link_libraries(amr_map_authoring_review_workflow_tests
-  PRIVATE
-    amr_map_core
-)
-
-target_link_libraries(amr_map_authoring_publish_workflow_tests
+target_link_libraries(amr_map_authoring_workflow_tests
   PRIVATE
     amr_map_core
 )
@@ -537,15 +393,15 @@ add_test(NAME amr_map_activation_http_service_tests
          COMMAND amr_map_activation_http_service_tests)
 add_test(NAME amr_map_maintenance_repository_tests
          COMMAND amr_map_maintenance_repository_tests)
-add_test(NAME amr_map_authoring_compile_workflow_tests
-         COMMAND amr_map_authoring_compile_workflow_tests)
-add_test(NAME amr_map_authoring_review_workflow_tests
-         COMMAND amr_map_authoring_review_workflow_tests)
-add_test(NAME amr_map_authoring_publish_workflow_tests
-         COMMAND amr_map_authoring_publish_workflow_tests)
+add_test(NAME amr_map_authoring_compile_workflow
+         COMMAND amr_map_authoring_workflow_tests compile)
+add_test(NAME amr_map_authoring_review_workflow
+         COMMAND amr_map_authoring_workflow_tests review)
+add_test(NAME amr_map_authoring_publish_workflow
+         COMMAND amr_map_authoring_workflow_tests publish)
 add_test(NAME amr_map_runtime_verification_workflow_tests
          COMMAND amr_map_runtime_verification_workflow_tests)
-add_test(NAME amr_demo_sim_mqtt_closed_loop
-         COMMAND amr_demo_sim_mqtt_closed_loop)
-add_test(NAME amr_demo_sim_mqtt_reassign_loop
-         COMMAND amr_demo_sim_mqtt_reassign_loop)
+add_test(NAME amr_scenario_closed_loop
+         COMMAND amr_scenario_tests closed-loop)
+add_test(NAME amr_scenario_reassign
+         COMMAND amr_scenario_tests reassign)

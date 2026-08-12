@@ -275,7 +275,7 @@ void test_rejects_artifact_uri_drift_around_strict_review() {
 
 }  // namespace
 
-int main() {
+int run_map_authoring_publish_workflow_tests() {
   const std::vector<std::pair<std::string, std::function<void()>>> tests{
       {"confirmed impact publication",
        test_publishes_only_the_confirmed_impact_snapshot},

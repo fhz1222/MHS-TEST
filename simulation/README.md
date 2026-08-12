@@ -43,7 +43,7 @@ make sim-run-mock-fleet-mqtt-gazebo
 Run the no-Docker C++ MQTT simulation loop:
 
 ```bash
-make cpp-demo-sim-mqtt-loop
+make scenario-test
 ```
 
 Current Gazebo world:

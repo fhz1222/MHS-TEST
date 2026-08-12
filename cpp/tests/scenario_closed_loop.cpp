@@ -12,7 +12,7 @@
 #include "amr/vda5050.hpp"
 #include "amr/vda5050_mqtt_gateway.hpp"
 
-int main() {
+int run_closed_loop_scenario() {
   amr::KernelEngine kernel(
       amr::FileVdaOrderPublisher("sim-mqtt-loop-outbox"));
   auto session = std::make_shared<amr::InMemoryMqttSession>();

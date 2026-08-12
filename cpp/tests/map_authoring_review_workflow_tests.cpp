@@ -559,7 +559,7 @@ void test_double_read_detects_candidate_and_runtime_drift() {
 
 }  // namespace
 
-int main() {
+int run_map_authoring_review_workflow_tests() {
   const std::vector<std::pair<std::string, std::function<void()>>> tests{
       {"candidate identity and UI model",
        test_candidate_get_returns_fenced_identity_and_ui_model},

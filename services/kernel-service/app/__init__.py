@@ -1,2 +1,0 @@
-"""kernel-service app package."""
-
