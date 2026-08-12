@@ -1,0 +1,31 @@
+<launch>
+  <arg name="manufacturer" default="demo"/>
+  <arg name="serial_number" default="sim-001"/>
+  <arg name="vda_topic_prefix" default="vda5050/v3"/>
+  <arg name="mqtt_host" default="127.0.0.1"/>
+  <arg name="mqtt_port" default="1884"/>
+  <arg name="mqtt_client_id" default="amr-sim-vda5050-mqtt-bridge-sim-001"/>
+  <arg name="mqtt_qos" default="1"/>
+  <arg name="mqtt_reconnect_period_ms" default="1000"/>
+  <arg name="ros_instant_actions_topic" default="/vda5050/v3/demo/sim_001/instantActions"/>
+  <arg name="ros_state_input_topic" default="/vda5050/v3/demo/sim_001/state_raw"/>
+  <arg name="ros_state_output_topic" default="/vda5050/v3/demo/sim_001/state"/>
+
+  <node pkg="amr_mock_vehicle"
+        exec="vda5050_mqtt_bridge_node"
+        name="vda5050_mqtt_bridge"
+        output="screen">
+    <param name="manufacturer" value="$(var manufacturer)"/>
+    <param name="serial_number" value="$(var serial_number)"/>
+    <param name="vda_topic_prefix" value="$(var vda_topic_prefix)"/>
+    <param name="mqtt_host" value="$(var mqtt_host)"/>
+    <param name="mqtt_port" value="$(var mqtt_port)"/>
+    <param name="mqtt_client_id" value="$(var mqtt_client_id)"/>
+    <param name="mqtt_qos" value="$(var mqtt_qos)"/>
+    <param name="mqtt_reconnect_period_ms" value="$(var mqtt_reconnect_period_ms)"/>
+    <param name="ros_instant_actions_topic" value="$(var ros_instant_actions_topic)"/>
+    <param name="ros_state_topic" value="$(var ros_state_output_topic)"/>
+    <param name="ros_state_input_topic" value="$(var ros_state_input_topic)"/>
+    <param name="ros_state_output_topic" value="$(var ros_state_output_topic)"/>
+  </node>
+</launch>

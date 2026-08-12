@@ -1,0 +1,292 @@
+{
+  "compilerVersion": "mhs-map-compiler/0.2.0",
+  "edges": [
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-CHARGE-01-PARK-01",
+      "endNodeId": "N-PARK-01",
+      "fromWaypointCode": "CHARGE-01",
+      "length": 5.0,
+      "maxSpeed": 1.0,
+      "properties": {},
+      "rmfLaneName": "CHARGE-01_to_PARK-01",
+      "startNodeId": "N-CHARGE-01",
+      "toWaypointCode": "PARK-01",
+      "type": "NORMAL"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-DROP-01-LIFT-F2",
+      "endNodeId": "N-LIFT-F2",
+      "fromWaypointCode": "DROP-01",
+      "length": 5.0,
+      "maxSpeed": 1.0,
+      "properties": {},
+      "rmfLaneName": "DROP-01_to_LIFT-F2",
+      "startNodeId": "N-DROP-01",
+      "toWaypointCode": "LIFT-F2",
+      "type": "NORMAL"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-LIFT-F1-LIFT-F2",
+      "endNodeId": "N-LIFT-F2",
+      "fromWaypointCode": "LIFT-F1",
+      "length": 1.0,
+      "maxSpeed": 0.5,
+      "properties": {},
+      "rmfLaneName": "LIFT-F1_to_LIFT-F2",
+      "startNodeId": "N-LIFT-F1",
+      "toWaypointCode": "LIFT-F2",
+      "type": "LIFT"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-LIFT-F1-PICK-01",
+      "endNodeId": "N-PICK-01",
+      "fromWaypointCode": "LIFT-F1",
+      "length": 5.0,
+      "maxSpeed": 1.0,
+      "properties": {},
+      "rmfLaneName": "LIFT-F1_to_PICK-01",
+      "startNodeId": "N-LIFT-F1",
+      "toWaypointCode": "PICK-01",
+      "type": "INTERSECTION"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-LIFT-F2-DROP-01",
+      "endNodeId": "N-DROP-01",
+      "fromWaypointCode": "LIFT-F2",
+      "length": 5.0,
+      "maxSpeed": 1.0,
+      "properties": {},
+      "rmfLaneName": "LIFT-F2_to_DROP-01",
+      "startNodeId": "N-LIFT-F2",
+      "toWaypointCode": "DROP-01",
+      "type": "NORMAL"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-LIFT-F2-LIFT-F1",
+      "endNodeId": "N-LIFT-F1",
+      "fromWaypointCode": "LIFT-F2",
+      "length": 1.0,
+      "maxSpeed": 0.5,
+      "properties": {},
+      "rmfLaneName": "LIFT-F2_to_LIFT-F1",
+      "startNodeId": "N-LIFT-F2",
+      "toWaypointCode": "LIFT-F1",
+      "type": "LIFT"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-PARK-01-CHARGE-01",
+      "endNodeId": "N-CHARGE-01",
+      "fromWaypointCode": "PARK-01",
+      "length": 5.0,
+      "maxSpeed": 1.0,
+      "properties": {},
+      "rmfLaneName": "PARK-01_to_CHARGE-01",
+      "startNodeId": "N-PARK-01",
+      "toWaypointCode": "CHARGE-01",
+      "type": "NORMAL"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-PARK-01-PICK-01",
+      "endNodeId": "N-PICK-01",
+      "fromWaypointCode": "PARK-01",
+      "length": 5.0,
+      "maxSpeed": 1.2,
+      "properties": {},
+      "rmfLaneName": "PARK-01_to_PICK-01",
+      "startNodeId": "N-PARK-01",
+      "toWaypointCode": "PICK-01",
+      "type": "NORMAL"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-PICK-01-LIFT-F1",
+      "endNodeId": "N-LIFT-F1",
+      "fromWaypointCode": "PICK-01",
+      "length": 5.0,
+      "maxSpeed": 1.0,
+      "properties": {},
+      "rmfLaneName": "PICK-01_to_LIFT-F1",
+      "startNodeId": "N-PICK-01",
+      "toWaypointCode": "LIFT-F1",
+      "type": "INTERSECTION"
+    },
+    {
+      "direction": "ONE_WAY",
+      "edgeId": "E-PICK-01-PARK-01",
+      "endNodeId": "N-PARK-01",
+      "fromWaypointCode": "PICK-01",
+      "length": 5.0,
+      "maxSpeed": 1.2,
+      "properties": {},
+      "rmfLaneName": "PICK-01_to_PARK-01",
+      "startNodeId": "N-PICK-01",
+      "toWaypointCode": "PARK-01",
+      "type": "NORMAL"
+    }
+  ],
+  "locations": [
+    {
+      "code": "CHARGE-01",
+      "enabled": true,
+      "name": "Charger 01",
+      "properties": {},
+      "rmfWaypointName": "CHARGE-01",
+      "type": "CHARGER",
+      "vdaNodeId": "N-CHARGE-01",
+      "waypointCode": "CHARGE-01"
+    },
+    {
+      "code": "DROP-01",
+      "enabled": true,
+      "name": "Dropoff station 01",
+      "properties": {},
+      "rmfWaypointName": "DROP-01",
+      "type": "DROPOFF",
+      "vdaNodeId": "N-DROP-01",
+      "waypointCode": "DROP-01"
+    },
+    {
+      "code": "PICK-01",
+      "enabled": true,
+      "name": "Pickup station 01",
+      "properties": {},
+      "rmfWaypointName": "PICK-01",
+      "type": "PICKUP",
+      "vdaNodeId": "N-PICK-01",
+      "waypointCode": "PICK-01"
+    }
+  ],
+  "mapVersion": "0.1.0",
+  "nodes": [
+    {
+      "code": "CHARGE-01",
+      "floorCode": "F1",
+      "mapId": "SITE_DEMO/0.1.0/F1",
+      "nodeId": "N-CHARGE-01",
+      "projectedPosition": {
+        "theta": 0.0,
+        "x": 0.0,
+        "y": 5.0
+      },
+      "properties": {},
+      "rmfWaypointName": "CHARGE-01",
+      "sourcePosition": {
+        "theta": 0.0,
+        "x": 0.0,
+        "y": 5.0
+      },
+      "type": "CHARGER"
+    },
+    {
+      "code": "DROP-01",
+      "floorCode": "F2",
+      "mapId": "SITE_DEMO/0.1.0/F2",
+      "nodeId": "N-DROP-01",
+      "projectedPosition": {
+        "theta": 0.0,
+        "x": 15.0,
+        "y": 1.0
+      },
+      "properties": {},
+      "rmfWaypointName": "DROP-01",
+      "sourcePosition": {
+        "theta": 0.0,
+        "x": 15.0,
+        "y": 0.0
+      },
+      "type": "LOCATION"
+    },
+    {
+      "code": "LIFT-F1",
+      "floorCode": "F1",
+      "mapId": "SITE_DEMO/0.1.0/F1",
+      "nodeId": "N-LIFT-F1",
+      "projectedPosition": {
+        "theta": 0.0,
+        "x": 10.0,
+        "y": 0.0
+      },
+      "properties": {},
+      "rmfWaypointName": "LIFT-F1",
+      "sourcePosition": {
+        "theta": 0.0,
+        "x": 10.0,
+        "y": 0.0
+      },
+      "type": "LIFT"
+    },
+    {
+      "code": "LIFT-F2",
+      "floorCode": "F2",
+      "mapId": "SITE_DEMO/0.1.0/F2",
+      "nodeId": "N-LIFT-F2",
+      "projectedPosition": {
+        "theta": 0.0,
+        "x": 10.0,
+        "y": 1.0
+      },
+      "properties": {},
+      "rmfWaypointName": "LIFT-F2",
+      "sourcePosition": {
+        "theta": 0.0,
+        "x": 10.0,
+        "y": 0.0
+      },
+      "type": "LIFT"
+    },
+    {
+      "code": "PARK-01",
+      "floorCode": "F1",
+      "mapId": "SITE_DEMO/0.1.0/F1",
+      "nodeId": "N-PARK-01",
+      "projectedPosition": {
+        "theta": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "properties": {},
+      "rmfWaypointName": "PARK-01",
+      "sourcePosition": {
+        "theta": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "type": "PARKING"
+    },
+    {
+      "code": "PICK-01",
+      "floorCode": "F1",
+      "mapId": "SITE_DEMO/0.1.0/F1",
+      "nodeId": "N-PICK-01",
+      "projectedPosition": {
+        "theta": 0.0,
+        "x": 5.0,
+        "y": 0.0
+      },
+      "properties": {},
+      "rmfWaypointName": "PICK-01",
+      "sourcePosition": {
+        "theta": 0.0,
+        "x": 5.0,
+        "y": 0.0
+      },
+      "type": "LOCATION"
+    }
+  ],
+  "projection": {
+    "floorElevationYScale": 1.0,
+    "mode": "LOGICAL_FLATTENED_ELEVATION_Y",
+    "rmfLevelName": "mvp_simple"
+  },
+  "schemaVersion": "mhs.vda5050-map/v1",
+  "siteCode": "SITE_DEMO",
+  "sourceSha256": "32f2a3e6ef21ec888c9638d3383332c8cdcce6e8f24d6dd6e486904e492e040b"
+}

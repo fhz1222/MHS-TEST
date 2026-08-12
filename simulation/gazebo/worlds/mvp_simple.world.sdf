@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="mvp_simple">
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+
+    <gravity>0 0 -9.8</gravity>
+    <scene>
+      <ambient>0.42 0.45 0.48 1.0</ambient>
+      <background>0.78 0.82 0.86 1.0</background>
+    </scene>
+
+    <light name="sun" type="directional">
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1.0</diffuse>
+      <specular>0.2 0.2 0.2 1.0</specular>
+      <direction>-0.5 0.2 -1.0</direction>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="floor_collision">
+          <geometry>
+            <box>
+              <size>20 6 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="floor_visual">
+          <geometry>
+            <box>
+              <size>20 6 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.62 0.64 0.62 1.0</ambient>
+            <diffuse>0.62 0.64 0.62 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="route_lane">
+      <static>true</static>
+      <pose>7.5 0 0.04 0 0 0</pose>
+      <link name="lane_link">
+        <visual name="lane_visual">
+          <geometry>
+            <box>
+              <size>15 0.18 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.13 0.18 0.22 1.0</ambient>
+            <diffuse>0.13 0.18 0.22 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="station_park_01">
+      <static>true</static>
+      <pose>0 0 0.08 0 0 0</pose>
+      <link name="marker_link">
+        <visual name="marker_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.32</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.20 0.38 0.88 1.0</ambient>
+            <diffuse>0.20 0.38 0.88 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="station_pick_01">
+      <static>true</static>
+      <pose>5 0 0.08 0 0 0</pose>
+      <link name="marker_link">
+        <visual name="marker_visual">
+          <geometry>
+            <box>
+              <size>0.7 0.7 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.10 0.58 0.38 1.0</ambient>
+            <diffuse>0.10 0.58 0.38 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="station_lift_f1">
+      <static>true</static>
+      <pose>10 -0.65 0.08 0 0 0</pose>
+      <link name="marker_link">
+        <visual name="marker_visual">
+          <geometry>
+            <box>
+              <size>0.7 0.7 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.54 0.31 0.82 1.0</ambient>
+            <diffuse>0.54 0.31 0.82 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="station_lift_f2">
+      <static>true</static>
+      <pose>10 0.65 0.08 0 0 0</pose>
+      <link name="marker_link">
+        <visual name="marker_visual">
+          <geometry>
+            <box>
+              <size>0.7 0.7 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.43 0.38 0.92 1.0</ambient>
+            <diffuse>0.43 0.38 0.92 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="station_drop_01">
+      <static>true</static>
+      <pose>15 0 0.08 0 0 0</pose>
+      <link name="marker_link">
+        <visual name="marker_visual">
+          <geometry>
+            <box>
+              <size>0.7 0.7 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.29 0.27 1.0</ambient>
+            <diffuse>0.86 0.29 0.27 1.0</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://amr_box_model</uri>
+      <name>sim_amr_001</name>
+      <pose>0 -1.1 0.22 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://amr_box_model</uri>
+      <name>sim_amr_002</name>
+      <pose>0 1.1 0.22 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

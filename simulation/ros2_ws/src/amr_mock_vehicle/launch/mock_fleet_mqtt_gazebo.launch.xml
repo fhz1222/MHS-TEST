@@ -1,0 +1,121 @@
+<launch>
+  <arg name="world_name" default="mvp_simple"/>
+  <arg name="map_frame" default="map"/>
+  <arg name="vda_topic_prefix" default="vda5050/v3"/>
+  <arg name="tick_period_ms" default="1000"/>
+  <arg name="z_offset" default="0.22"/>
+  <arg name="mqtt_host" default="127.0.0.1"/>
+  <arg name="mqtt_port" default="1884"/>
+  <arg name="mqtt_qos" default="1"/>
+  <arg name="mqtt_reconnect_period_ms" default="1000"/>
+
+  <node pkg="ros_gz_bridge"
+        exec="parameter_bridge"
+        name="gazebo_set_pose_service_bridge"
+        output="screen"
+        args="/world/$(var world_name)/set_pose@ros_gz_interfaces/srv/SetEntityPose"/>
+
+  <node pkg="amr_mock_vehicle"
+        exec="vda5050_mqtt_bridge_node"
+        name="vda5050_mqtt_bridge"
+        namespace="/amr/sim_amr_001"
+        output="screen">
+    <param name="manufacturer" value="demo"/>
+    <param name="serial_number" value="sim-001"/>
+    <param name="vda_topic_prefix" value="$(var vda_topic_prefix)"/>
+    <param name="mqtt_host" value="$(var mqtt_host)"/>
+    <param name="mqtt_port" value="$(var mqtt_port)"/>
+    <param name="mqtt_client_id" value="amr-sim-vda5050-mqtt-bridge-sim-001"/>
+    <param name="mqtt_qos" value="$(var mqtt_qos)"/>
+    <param name="mqtt_reconnect_period_ms" value="$(var mqtt_reconnect_period_ms)"/>
+    <param name="mqtt_order_topic" value="$(var vda_topic_prefix)/demo/sim-001/order"/>
+    <param name="mqtt_instant_actions_topic" value="$(var vda_topic_prefix)/demo/sim-001/instantActions"/>
+    <param name="mqtt_state_topic" value="$(var vda_topic_prefix)/demo/sim-001/state"/>
+    <param name="ros_order_topic" value="/$(var vda_topic_prefix)/demo/sim_001/order"/>
+    <param name="ros_instant_actions_topic" value="/$(var vda_topic_prefix)/demo/sim_001/instantActions"/>
+    <param name="ros_state_topic" value="/$(var vda_topic_prefix)/demo/sim_001/state"/>
+    <param name="ros_state_input_topic" value="/$(var vda_topic_prefix)/demo/sim_001/state_raw"/>
+    <param name="ros_state_output_topic" value="/$(var vda_topic_prefix)/demo/sim_001/state"/>
+  </node>
+
+  <node pkg="amr_mock_vehicle"
+        exec="amr_mock_vehicle_node"
+        name="mock_vehicle"
+        namespace="/amr/sim_amr_001"
+        output="screen">
+    <param name="vehicle_id" value="sim_amr_001"/>
+    <param name="manufacturer" value="demo"/>
+    <param name="serial_number" value="sim-001"/>
+    <param name="map_frame" value="$(var map_frame)"/>
+    <param name="gazebo_model_name" value="sim_amr_001"/>
+    <param name="vda_topic_prefix" value="$(var vda_topic_prefix)"/>
+    <param name="tick_period_ms" value="$(var tick_period_ms)"/>
+    <param name="order_topic" value="/$(var vda_topic_prefix)/demo/sim_001/order"/>
+    <param name="instant_actions_topic" value="/$(var vda_topic_prefix)/demo/sim_001/instantActions"/>
+    <param name="state_topic" value="/$(var vda_topic_prefix)/demo/sim_001/state_raw"/>
+  </node>
+
+  <node pkg="amr_mock_vehicle"
+        exec="gazebo_pose_bridge_node"
+        name="gazebo_pose_bridge"
+        namespace="/amr/sim_amr_001"
+        output="screen">
+    <param name="world_name" value="$(var world_name)"/>
+    <param name="model_name" value="sim_amr_001"/>
+    <param name="pose_topic" value="/amr/sim_amr_001/pose"/>
+    <param name="set_pose_service" value="/world/$(var world_name)/set_pose"/>
+    <param name="z_offset" value="$(var z_offset)"/>
+  </node>
+
+  <node pkg="amr_mock_vehicle"
+        exec="vda5050_mqtt_bridge_node"
+        name="vda5050_mqtt_bridge"
+        namespace="/amr/sim_amr_002"
+        output="screen">
+    <param name="manufacturer" value="demo"/>
+    <param name="serial_number" value="sim-002"/>
+    <param name="vda_topic_prefix" value="$(var vda_topic_prefix)"/>
+    <param name="mqtt_host" value="$(var mqtt_host)"/>
+    <param name="mqtt_port" value="$(var mqtt_port)"/>
+    <param name="mqtt_client_id" value="amr-sim-vda5050-mqtt-bridge-sim-002"/>
+    <param name="mqtt_qos" value="$(var mqtt_qos)"/>
+    <param name="mqtt_reconnect_period_ms" value="$(var mqtt_reconnect_period_ms)"/>
+    <param name="mqtt_order_topic" value="$(var vda_topic_prefix)/demo/sim-002/order"/>
+    <param name="mqtt_instant_actions_topic" value="$(var vda_topic_prefix)/demo/sim-002/instantActions"/>
+    <param name="mqtt_state_topic" value="$(var vda_topic_prefix)/demo/sim-002/state"/>
+    <param name="ros_order_topic" value="/$(var vda_topic_prefix)/demo/sim_002/order"/>
+    <param name="ros_instant_actions_topic" value="/$(var vda_topic_prefix)/demo/sim_002/instantActions"/>
+    <param name="ros_state_topic" value="/$(var vda_topic_prefix)/demo/sim_002/state"/>
+    <param name="ros_state_input_topic" value="/$(var vda_topic_prefix)/demo/sim_002/state_raw"/>
+    <param name="ros_state_output_topic" value="/$(var vda_topic_prefix)/demo/sim_002/state"/>
+  </node>
+
+  <node pkg="amr_mock_vehicle"
+        exec="amr_mock_vehicle_node"
+        name="mock_vehicle"
+        namespace="/amr/sim_amr_002"
+        output="screen">
+    <param name="vehicle_id" value="sim_amr_002"/>
+    <param name="manufacturer" value="demo"/>
+    <param name="serial_number" value="sim-002"/>
+    <param name="map_frame" value="$(var map_frame)"/>
+    <param name="gazebo_model_name" value="sim_amr_002"/>
+    <param name="vda_topic_prefix" value="$(var vda_topic_prefix)"/>
+    <param name="tick_period_ms" value="$(var tick_period_ms)"/>
+    <param name="order_topic" value="/$(var vda_topic_prefix)/demo/sim_002/order"/>
+    <param name="instant_actions_topic" value="/$(var vda_topic_prefix)/demo/sim_002/instantActions"/>
+    <param name="state_topic" value="/$(var vda_topic_prefix)/demo/sim_002/state_raw"/>
+  </node>
+
+  <node pkg="amr_mock_vehicle"
+        exec="gazebo_pose_bridge_node"
+        name="gazebo_pose_bridge"
+        namespace="/amr/sim_amr_002"
+        output="screen">
+    <param name="world_name" value="$(var world_name)"/>
+    <param name="model_name" value="sim_amr_002"/>
+    <param name="pose_topic" value="/amr/sim_amr_002/pose"/>
+    <param name="set_pose_service" value="/world/$(var world_name)/set_pose"/>
+    <param name="z_offset" value="$(var z_offset)"/>
+  </node>
+</launch>

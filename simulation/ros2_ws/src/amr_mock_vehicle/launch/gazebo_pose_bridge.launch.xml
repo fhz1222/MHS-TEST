@@ -1,0 +1,23 @@
+<launch>
+  <arg name="world_name" default="mvp_simple"/>
+  <arg name="model_name" default="sim_amr_001"/>
+  <arg name="pose_topic" default="/amr/sim_amr_001/pose"/>
+  <arg name="z_offset" default="0.22"/>
+
+  <node pkg="ros_gz_bridge"
+        exec="parameter_bridge"
+        name="gazebo_set_pose_service_bridge"
+        output="screen"
+        args="/world/$(var world_name)/set_pose@ros_gz_interfaces/srv/SetEntityPose"/>
+
+  <node pkg="amr_mock_vehicle"
+        exec="gazebo_pose_bridge_node"
+        name="gazebo_pose_bridge"
+        output="screen">
+    <param name="world_name" value="$(var world_name)"/>
+    <param name="model_name" value="$(var model_name)"/>
+    <param name="pose_topic" value="$(var pose_topic)"/>
+    <param name="set_pose_service" value="/world/$(var world_name)/set_pose"/>
+    <param name="z_offset" value="$(var z_offset)"/>
+  </node>
+</launch>

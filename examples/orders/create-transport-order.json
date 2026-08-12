@@ -1,0 +1,30 @@
+{
+  "externalOrderId": "WMS-20260802-0001",
+  "sourceSystem": "WMS",
+  "pickupLocationCode": "PICK-01",
+  "dropoffLocationCode": "DROP-01",
+  "materialType": "raw_material",
+  "carrierType": "box",
+  "priority": 50,
+  "expectedStartTime": "2026-08-02T10:00:00+08:00",
+  "deadline": "2026-08-02T10:15:00+08:00",
+  "callbackUrl": "https://wms.example.com/amr/callback",
+  "actions": [
+    {
+      "type": "SCAN",
+      "phase": "PICKUP",
+      "required": true,
+      "timeoutSeconds": 10
+    },
+    {
+      "type": "WEIGH",
+      "phase": "PICKUP",
+      "required": false,
+      "timeoutSeconds": 15
+    }
+  ],
+  "customFields": {
+    "batchNo": "BATCH-001"
+  }
+}
+

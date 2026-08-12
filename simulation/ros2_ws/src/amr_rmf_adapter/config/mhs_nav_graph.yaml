@@ -1,0 +1,21 @@
+building_name: mhs_demo
+levels:
+  mvp_simple:
+    vertices:
+      - [0.0, 0.0, {name: PARK-01, is_charger: true, is_parking_spot: true}]
+      - [5.0, 0.0, {name: PICK-01, is_holding_point: true}]
+      - [10.0, 0.0, {name: LIFT-F1, is_holding_point: true}]
+      - [10.0, 1.0, {name: LIFT-F2, is_holding_point: true}]
+      - [15.0, 1.0, {name: DROP-01, is_holding_point: true}]
+      - [0.0, 5.0, {name: CHARGE-01, is_charger: true, is_parking_spot: true}]
+    lanes:
+      - [0, 1, {}]
+      - [1, 0, {}]
+      - [1, 2, {}]
+      - [2, 1, {}]
+      - [2, 3, {speed_limit: 0.5}]
+      - [3, 2, {speed_limit: 0.5}]
+      - [3, 4, {}]
+      - [4, 3, {}]
+      - [0, 5, {}]
+      - [5, 0, {}]

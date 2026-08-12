@@ -1,0 +1,2 @@
+"""rmf-bridge app package."""
+

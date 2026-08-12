@@ -1,0 +1,48 @@
+{
+  "artifacts": [
+    {
+      "mediaType": "application/yaml",
+      "path": "rmf-nav-graph.yaml",
+      "role": "RMF_NAV_GRAPH",
+      "sha256": "6e4d6487af05e06e3ba51fb08f1a6f42d31aed8a9b5f38cdff9d72aab96442b9"
+    },
+    {
+      "mediaType": "application/json",
+      "path": "vda5050-map.json",
+      "role": "VDA5050_MAPPING",
+      "sha256": "17f321fbc23e6f8ef31d533249cc183c0e41ad57a4fe1fe3b7f95e0cdfb9bae3"
+    },
+    {
+      "mediaType": "application/json",
+      "path": "ui-map.json",
+      "role": "UI_MAP",
+      "sha256": "6d25b32e5e1a80bacd16c31b170328a2dbbc1a6cb2ad8943902e44bd376ecb05"
+    },
+    {
+      "mediaType": "application/xml",
+      "path": "gazebo-world.sdf",
+      "role": "GAZEBO_WORLD",
+      "sha256": "c7ba3d33a99664e5c6e39fc0b247007bf83107ba97264126e5f967780cae79b8"
+    }
+  ],
+  "compilerVersion": "mhs-map-compiler/0.2.0",
+  "counts": {
+    "directedLanes": 10,
+    "floors": 2,
+    "locations": 3,
+    "sourceLanes": 5,
+    "waypoints": 6
+  },
+  "mapVersion": "0.1.0",
+  "projection": {
+    "floorElevationYScale": 1.0,
+    "gazeboWorldName": "mvp_simple",
+    "mode": "LOGICAL_FLATTENED_ELEVATION_Y",
+    "rmfBuildingName": "mhs_demo",
+    "rmfLevelName": "mvp_simple"
+  },
+  "schemaVersion": "mhs.map-artifacts/v1",
+  "siteCode": "SITE_DEMO",
+  "sourceSchemaVersion": "mhs.map/v1",
+  "sourceSha256": "32f2a3e6ef21ec888c9638d3383332c8cdcce6e8f24d6dd6e486904e492e040b"
+}

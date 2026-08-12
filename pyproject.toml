@@ -1,0 +1,10 @@
+[project]
+name = "amr-scheduler-workspace"
+version = "0.1.0"
+description = "AMR scheduling system PoC workspace"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["packages/shared"]
+testpaths = ["tests"]
+

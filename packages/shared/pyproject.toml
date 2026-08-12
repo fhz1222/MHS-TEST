@@ -1,0 +1,10 @@
+[project]
+name = "amr-scheduler-shared"
+version = "0.1.0"
+description = "Shared domain primitives for AMR scheduler services"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+

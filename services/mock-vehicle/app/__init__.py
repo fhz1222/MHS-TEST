@@ -1,0 +1,2 @@
+"""mock-vehicle app package."""
+

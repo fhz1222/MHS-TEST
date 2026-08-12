@@ -1,0 +1,44 @@
+/amr/sim_amr_002/mock_vehicle:
+  ros__parameters:
+    vehicle_id: sim_amr_002
+    manufacturer: demo
+    serial_number: sim-002
+    map_frame: map
+    gazebo_model_name: sim_amr_002
+    vda_topic_prefix: vda5050/v3
+    mqtt_qos: 1
+    tick_period_ms: 1000
+    order_topic: /vda5050/v3/demo/sim_002/order
+    instant_actions_topic: /vda5050/v3/demo/sim_002/instantActions
+    state_topic: /vda5050/v3/demo/sim_002/state_raw
+    pose_topic: pose
+
+/amr/sim_amr_002/gazebo_pose_bridge:
+  ros__parameters:
+    world_name: mvp_simple
+    model_name: sim_amr_002
+    pose_topic: /amr/sim_amr_002/pose
+    set_pose_service: /world/mvp_simple/set_pose
+    z_offset: 0.22
+
+/amr/sim_amr_002/vda5050_mqtt_bridge:
+  ros__parameters:
+    manufacturer: demo
+    serial_number: sim-002
+    vda_topic_prefix: vda5050/v3
+    mqtt_host: 127.0.0.1
+    mqtt_port: 1884
+    mqtt_client_id: amr-sim-vda5050-mqtt-bridge-sim-002
+    mqtt_username: ""
+    mqtt_password: ""
+    mqtt_qos: 1
+    mqtt_retain: false
+    mqtt_reconnect_period_ms: 1000
+    mqtt_order_topic: vda5050/v3/demo/sim-002/order
+    mqtt_instant_actions_topic: vda5050/v3/demo/sim-002/instantActions
+    mqtt_state_topic: vda5050/v3/demo/sim-002/state
+    ros_order_topic: /vda5050/v3/demo/sim_002/order
+    ros_instant_actions_topic: /vda5050/v3/demo/sim_002/instantActions
+    ros_state_topic: /vda5050/v3/demo/sim_002/state
+    ros_state_input_topic: /vda5050/v3/demo/sim_002/state_raw
+    ros_state_output_topic: /vda5050/v3/demo/sim_002/state

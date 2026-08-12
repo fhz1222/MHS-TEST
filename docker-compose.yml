@@ -1,0 +1,119 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: amr-scheduler-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-amr_scheduler}
+      POSTGRES_USER: ${POSTGRES_USER:-amr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-amr_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+      - ./db/seed-demo.sql:/docker-entrypoint-initdb.d/002-seed-demo.sql:ro
+      - ./db/migrations:/migrations:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-amr} -d ${POSTGRES_DB:-amr_scheduler}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: amr-scheduler-mqtt
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+      - "${MQTT_WS_PORT:-9001}:9001"
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -t '$$SYS/#' -C 1 -W 2 > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  emqx:
+    image: ${EMQX_IMAGE:-emqx/emqx:5.10.4}
+    container_name: amr-scheduler-emqx
+    profiles:
+      - emqx
+    environment:
+      EMQX_NAME: amr_scheduler_emqx
+      EMQX_DASHBOARD__DEFAULT_USERNAME: ${EMQX_DASHBOARD_USERNAME:-admin}
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${EMQX_DASHBOARD_PASSWORD:-public}
+    ports:
+      - "${EMQX_MQTT_PORT:-1884}:1883"
+      - "${EMQX_WS_PORT:-8083}:8083"
+      - "${EMQX_DASHBOARD_PORT:-18083}:18083"
+    volumes:
+      - emqx-data:/opt/emqx/data
+      - emqx-log:/opt/emqx/log
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/emqx/bin/emqx ctl status"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  ros2-gazebo:
+    image: ${SIM_ROS_GAZEBO_IMAGE:-amr-scheduler-ros2-gazebo:latest}
+    build:
+      context: .
+      dockerfile: infra/simulation/Dockerfile
+      args:
+        SIM_ROS_GAZEBO_BASE_IMAGE: ${SIM_ROS_GAZEBO_BASE_IMAGE:-osrf/ros:jazzy-simulation}
+        ROS_DISTRO: ${SIM_ROS_DISTRO:-jazzy}
+    container_name: amr-scheduler-ros2-gazebo
+    profiles:
+      - simulation
+    network_mode: host
+    ipc: host
+    tty: true
+    stdin_open: true
+    environment:
+      ROS_DISTRO: ${SIM_ROS_DISTRO:-jazzy}
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+      DISPLAY: ${DISPLAY:-}
+      QT_X11_NO_MITSHM: "1"
+      GAZEBO_MODEL_PATH: /workspace/simulation/gazebo/models
+      GZ_SIM_RESOURCE_PATH: /workspace/simulation/gazebo/worlds:/workspace/simulation/gazebo/models
+      SIM_GAZEBO_WORLD: ${SIM_GAZEBO_WORLD:-/workspace/simulation/gazebo/worlds/mvp_simple.world.sdf}
+      AMR_MQTT_HOST: ${AMR_MQTT_HOST:-127.0.0.1}
+      AMR_MQTT_PORT: ${AMR_MQTT_PORT:-1884}
+      AMR_MQTT_TOPIC_PREFIX: ${AMR_MQTT_TOPIC_PREFIX:-vda5050/v3}
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    command:
+      - bash
+      - -lc
+      - |
+        set -e
+        source /opt/ros/$${ROS_DISTRO}/setup.bash
+        echo "ROS_DISTRO=$${ROS_DISTRO}"
+        echo "ROS_DOMAIN_ID=$${ROS_DOMAIN_ID}"
+        echo "AMR_MQTT=$${AMR_MQTT_HOST}:$${AMR_MQTT_PORT}"
+        if command -v gz >/dev/null 2>&1; then
+          gz sim --versions || true
+        elif command -v gazebo >/dev/null 2>&1; then
+          gazebo --version || true
+        else
+          echo "Gazebo command not found in image"
+        fi
+        sleep infinity
+    healthcheck:
+      test: ["CMD-SHELL", "bash -lc 'source /opt/ros/$${ROS_DISTRO}/setup.bash && ros2 --help >/dev/null && (command -v gz >/dev/null || command -v gazebo >/dev/null)'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  postgres-data:
+  mosquitto-data:
+  mosquitto-log:
+  emqx-data:
+  emqx-log:

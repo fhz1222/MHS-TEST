@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "mhs.map/v1",
+  "site": {
+    "code": "SITE_DEMO",
+    "name": "Demo Site",
+    "timezone": "Asia/Shanghai"
+  },
+  "mapVersion": {
+    "version": "0.1.0",
+    "name": "MVP simple topology"
+  },
+  "floors": [
+    {
+      "code": "F1",
+      "name": "Floor 1",
+      "elevation": 0
+    },
+    {
+      "code": "F2",
+      "name": "Floor 2",
+      "elevation": 1
+    }
+  ],
+  "waypoints": [
+    {
+      "code": "PARK-01",
+      "floorCode": "F1",
+      "x": 0,
+      "y": 0,
+      "yaw": 0,
+      "type": "PARKING",
+      "vdaNodeId": "N-PARK-01",
+      "rmfWaypointName": "PARK-01",
+      "properties": {}
+    },
+    {
+      "code": "PICK-01",
+      "floorCode": "F1",
+      "x": 5,
+      "y": 0,
+      "yaw": 0,
+      "type": "LOCATION",
+      "vdaNodeId": "N-PICK-01",
+      "rmfWaypointName": "PICK-01",
+      "properties": {}
+    },
+    {
+      "code": "LIFT-F1",
+      "floorCode": "F1",
+      "x": 10,
+      "y": 0,
+      "yaw": 0,
+      "type": "LIFT",
+      "vdaNodeId": "N-LIFT-F1",
+      "rmfWaypointName": "LIFT-F1",
+      "properties": {}
+    },
+    {
+      "code": "LIFT-F2",
+      "floorCode": "F2",
+      "x": 10,
+      "y": 0,
+      "yaw": 0,
+      "type": "LIFT",
+      "vdaNodeId": "N-LIFT-F2",
+      "rmfWaypointName": "LIFT-F2",
+      "properties": {}
+    },
+    {
+      "code": "DROP-01",
+      "floorCode": "F2",
+      "x": 15,
+      "y": 0,
+      "yaw": 0,
+      "type": "LOCATION",
+      "vdaNodeId": "N-DROP-01",
+      "rmfWaypointName": "DROP-01",
+      "properties": {}
+    },
+    {
+      "code": "CHARGE-01",
+      "floorCode": "F1",
+      "x": 0,
+      "y": 5,
+      "yaw": 0,
+      "type": "CHARGER",
+      "vdaNodeId": "N-CHARGE-01",
+      "rmfWaypointName": "CHARGE-01",
+      "properties": {}
+    }
+  ],
+  "lanes": [
+    {
+      "from": "PARK-01",
+      "to": "PICK-01",
+      "direction": "TWO_WAY",
+      "length": 5,
+      "speedLimit": 1.2,
+      "type": "NORMAL",
+      "vdaEdgeId": "E-PARK-01-PICK-01",
+      "reverseVdaEdgeId": "E-PICK-01-PARK-01",
+      "rmfLaneName": "PARK-01_to_PICK-01",
+      "reverseRmfLaneName": "PICK-01_to_PARK-01",
+      "properties": {}
+    },
+    {
+      "from": "PICK-01",
+      "to": "LIFT-F1",
+      "direction": "TWO_WAY",
+      "length": 5,
+      "speedLimit": 1.0,
+      "type": "INTERSECTION",
+      "vdaEdgeId": "E-PICK-01-LIFT-F1",
+      "reverseVdaEdgeId": "E-LIFT-F1-PICK-01",
+      "rmfLaneName": "PICK-01_to_LIFT-F1",
+      "reverseRmfLaneName": "LIFT-F1_to_PICK-01",
+      "properties": {}
+    },
+    {
+      "from": "LIFT-F1",
+      "to": "LIFT-F2",
+      "direction": "TWO_WAY",
+      "length": 1,
+      "speedLimit": 0.5,
+      "type": "LIFT",
+      "vdaEdgeId": "E-LIFT-F1-LIFT-F2",
+      "reverseVdaEdgeId": "E-LIFT-F2-LIFT-F1",
+      "rmfLaneName": "LIFT-F1_to_LIFT-F2",
+      "reverseRmfLaneName": "LIFT-F2_to_LIFT-F1",
+      "properties": {}
+    },
+    {
+      "from": "LIFT-F2",
+      "to": "DROP-01",
+      "direction": "TWO_WAY",
+      "length": 5,
+      "speedLimit": 1.0,
+      "type": "NORMAL",
+      "vdaEdgeId": "E-LIFT-F2-DROP-01",
+      "reverseVdaEdgeId": "E-DROP-01-LIFT-F2",
+      "rmfLaneName": "LIFT-F2_to_DROP-01",
+      "reverseRmfLaneName": "DROP-01_to_LIFT-F2",
+      "properties": {}
+    },
+    {
+      "from": "PARK-01",
+      "to": "CHARGE-01",
+      "direction": "TWO_WAY",
+      "length": 5,
+      "speedLimit": 1.0,
+      "type": "NORMAL",
+      "vdaEdgeId": "E-PARK-01-CHARGE-01",
+      "reverseVdaEdgeId": "E-CHARGE-01-PARK-01",
+      "rmfLaneName": "PARK-01_to_CHARGE-01",
+      "reverseRmfLaneName": "CHARGE-01_to_PARK-01",
+      "properties": {}
+    }
+  ],
+  "locations": [
+    {
+      "code": "PICK-01",
+      "name": "Pickup station 01",
+      "type": "PICKUP",
+      "waypointCode": "PICK-01",
+      "enabled": true,
+      "properties": {}
+    },
+    {
+      "code": "DROP-01",
+      "name": "Dropoff station 01",
+      "type": "DROPOFF",
+      "waypointCode": "DROP-01",
+      "enabled": true,
+      "properties": {}
+    },
+    {
+      "code": "CHARGE-01",
+      "name": "Charger 01",
+      "type": "CHARGER",
+      "waypointCode": "CHARGE-01",
+      "enabled": true,
+      "properties": {}
+    }
+  ]
+}
